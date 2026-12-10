@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n_1,n_2,n_3$ be positive integers with $\\gcd(n_1,n_2,n_3)=1$, and suppose their sum $n=n_1+n_2+n_3$ is even, with $n=2m+2$ for a nonnegative integer $m$.",
+      "id": "primitive-even-order",
+      "lean_fragment": "  ∀ (m n₁ n₂ n₃ : ℕ),\n    0 < n₁ → 0 < n₂ → 0 < n₃ →\n    Nat.gcd n₁ (Nat.gcd n₂ n₃) = 1 →\n    n₁ + n₂ + n₃ = 2 * m + 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I$ be an integer interval containing $0,1,\\ldots,n-1$. Let $s=(s_k)_{k\\in I}$ be a sequence of nonzero complex numbers",
+      "id": "interval-and-nonzero-terms",
+      "lean_fragment": "    ∀ (I : Set ℤ) (s : ℤ → ℂ) (a₁ a₂ a₃ : ℂ),\n      (∀ l r k : ℤ, l ∈ I → r ∈ I → l ≤ k → k ≤ r → k ∈ I) →\n      (∀ j : ℕ, j < n₁ + n₂ + n₃ → (j : ℤ) ∈ I) →\n      (∀ j ∈ I, s j ≠ 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with complex coefficients $a_1,a_2,a_3$ satisfying\n$$\ns_k s_{k+n}=\\sum_{\\ell=1}^{3} a_\\ell s_{k+n_\\ell}s_{k+n-n_\\ell}\n\\qquad(k,k+n\\in I).\n$$",
+      "id": "gale-robinson-recurrence",
+      "lean_fragment": "def beluhovGaleRobinsonRecurrence\n    (I : Set ℤ) (s : ℤ → ℂ) (n₁ n₂ n₃ : ℕ) (a₁ a₂ a₃ : ℂ) : Prop :=\n  let n : ℤ := (n₁ : ℤ) + (n₂ : ℤ) + (n₃ : ℤ)\n  ∀ k : ℤ, k ∈ I → k + n ∈ I →\n    s k * s (k + n) =\n      a₁ * s (k + (n₁ : ℤ)) * s (k + n - (n₁ : ℤ)) +\n      a₂ * s (k + (n₂ : ℤ)) * s (k + n - (n₂ : ℤ)) +\n      a₃ * s (k + (n₃ : ℤ)) * s (k + n - (n₃ : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $s\\times s$ has entry $s_us_v$ at $(u,v)\\in I\\times I$. The diagonal of offset $d$ and the antidiagonal of offset $e$ meet at $\\bigl((d+e)/2,(e-d)/2\\bigr)$ when this is an integer point of $I\\times I$.\n\nProve that $s\\times s$ has diamond rank at most $R=2^m$. Equivalently, choose distinct diagonal offsets $d_0,\\ldots,d_R$ and distinct antidiagonal offsets $e_0,\\ldots,e_R$ such that every pair meets in $I\\times I$. Writing those intersections as\n$$\nu_{pq}=\\frac{d_p+e_q}{2},\\qquad v_{pq}=\\frac{e_q-d_p}{2}\\qquad(0\\le p,q\\le R),\n$$",
+      "id": "legal-diamond-submatrix",
+      "lean_fragment": "def beluhovDiamondRankAtMost (I : Set ℤ) (s : ℤ → ℂ) (r : ℕ) : Prop :=\n  ∀ (diagonal antidiagonal : Fin (r + 1) → ℤ),\n    Function.Injective diagonal →\n    Function.Injective antidiagonal →\n    (∀ i j, (2 : ℤ) ∣ antidiagonal j - diagonal i) →\n    (∀ i j, (diagonal i + antidiagonal j) / 2 ∈ I ∧\n      (antidiagonal j - diagonal i) / 2 ∈ I) →\n    Matrix.det (Matrix.of fun i j =>\n      s ((diagonal i + antidiagonal j) / 2) *\n        s ((antidiagonal j - diagonal i) / 2)) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $s\\times s$ has diamond rank at most $R=2^m$. Equivalently, choose distinct diagonal offsets $d_0,\\ldots,d_R$ and distinct antidiagonal offsets $e_0,\\ldots,e_R$ such that every pair meets in $I\\times I$. Writing those intersections as\n$$\nu_{pq}=\\frac{d_p+e_q}{2},\\qquad v_{pq}=\\frac{e_q-d_p}{2}\\qquad(0\\le p,q\\le R),\n$$\nshow that $\\det\\bigl[(s_{u_{pq}}s_{v_{pq}})_{0\\le p,q\\le R}\\bigr]=0$ for every such choice.",
+      "id": "diamond-rank-bound",
+      "lean_fragment": "beluhovDiamondRankAtMost I s (2 ^ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1391face093110b97d58df4276aeb9318992e486",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states vanishing of every legal diamond minor of the predicted size for all admissible types and sequences. It gives a precise proposition for a future proof or disproof.",
+      "credit": "Nikolai Beluhov poses this specific bound as Conjecture 1 in arXiv:2602.24239v2, §1, p. 4, following a broader conjecture attributed there to Alexey Ustinov. Beluhov establishes the order-six case in Theorem 1 and presents the order-four analogue in Theorem 9 with references to earlier work.",
+      "motivation": "The conjecture asks whether the diamond rank bounds for Somos sequences of orders four and six extend to every primitive even-order Gale–Robinson type. A bound gives a uniform determinant identity for the product matrix $s\\times s$.",
+      "statement": "Let $n_1,n_2,n_3$ be positive integers with $\\gcd(n_1,n_2,n_3)=1$, and suppose their sum $n=n_1+n_2+n_3$ is even, with $n=2m+2$ for a nonnegative integer $m$. Let $I$ be an integer interval containing $0,1,\\ldots,n-1$. Let $s=(s_k)_{k\\in I}$ be a sequence of nonzero complex numbers, with complex coefficients $a_1,a_2,a_3$ satisfying\n$$\ns_k s_{k+n}=\\sum_{\\ell=1}^{3} a_\\ell s_{k+n_\\ell}s_{k+n-n_\\ell}\n\\qquad(k,k+n\\in I).\n$$\n\nThe matrix $s\\times s$ has entry $s_us_v$ at $(u,v)\\in I\\times I$. The diagonal of offset $d$ and the antidiagonal of offset $e$ meet at $\\bigl((d+e)/2,(e-d)/2\\bigr)$ when this is an integer point of $I\\times I$.\n\nProve that $s\\times s$ has diamond rank at most $R=2^m$. Equivalently, choose distinct diagonal offsets $d_0,\\ldots,d_R$ and distinct antidiagonal offsets $e_0,\\ldots,e_R$ such that every pair meets in $I\\times I$. Writing those intersections as\n$$\nu_{pq}=\\frac{d_p+e_q}{2},\\qquad v_{pq}=\\frac{e_q-d_p}{2}\\qquad(0\\le p,q\\le R),\n$$\nshow that $\\det\\bigl[(s_{u_{pq}}s_{v_{pq}})_{0\\le p,q\\le R}\\bigr]=0$ for every such choice.",
+      "title": "Beluhov’s Conjecture 1 on the diamond rank of primitive even-order Gale–Robinson sequences"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 目标对所有满足假设的类型和序列逐一量化，要求预测大小的每个合法菱形子式都为零，固定了可供证明或否证的命题。",
+      "credit": "Nikolai Beluhov 在 arXiv:2602.24239v2 第 1 节第 4 页以猜想 1 提出这一具体上界，前文提及 Alexey Ustinov 更广的猜想。Beluhov 在定理 1 证明六阶情形，并在定理 9 陈述四阶类比及其较早文献背景。",
+      "motivation": "该猜想问四阶和六阶 Somos 序列的菱形秩上界能否推广至所有偶阶本原 Gale–Robinson 类型。这个上界为乘积矩阵 $s\\times s$ 给出统一的行列式恒等式。",
+      "statement": "设 $n_1,n_2,n_3$ 为正整数，且 $\\gcd(n_1,n_2,n_3)=1$。设阶数 $n=n_1+n_2+n_3$ 为偶数，写作 $n=2m+2$，其中 $m$ 为非负整数。令 $I$ 为包含 $0,1,\\ldots,n-1$ 的整数区间，$s=(s_k)_{k\\in I}$ 为各项均非零的复数序列，取复数系数 $a_1,a_2,a_3$ 使得\n$$\ns_k s_{k+n}=\\sum_{\\ell=1}^{3} a_\\ell s_{k+n_\\ell}s_{k+n-n_\\ell}\n\\qquad(k,k+n\\in I).\n$$\n\n矩阵 $s\\times s$ 在位置 $(u,v)\\in I\\times I$ 的元素为 $s_us_v$。偏移为 $d$ 的对角线和偏移为 $e$ 的反对角线相交于 $\\bigl((d+e)/2,(e-d)/2\\bigr)$，条件是该点为 $I\\times I$ 中的整数点。\n\n证明 $s\\times s$ 的菱形秩至多为 $R=2^m$。等价地，任取两两不同的对角线偏移 $d_0,\\ldots,d_R$ 和两两不同的反对角线偏移 $e_0,\\ldots,e_R$，使每对所选对角线与反对角线均在 $I\\times I$ 中相交。记各交点坐标为\n$$\nu_{pq}=\\frac{d_p+e_q}{2},\\qquad v_{pq}=\\frac{e_q-d_p}{2}\\qquad(0\\le p,q\\le R),\n$$\n则 $\\det\\bigl[(s_{u_{pq}}s_{v_{pq}})_{0\\le p,q\\le R}\\bigr]=0$。",
+      "title": "Beluhov 关于偶阶本原 Gale–Robinson 序列菱形秩的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061448-1B42-beluhov-2026-primitive-even-rank-bound",
+  "review_scope": {
+    "boundary_cases": "Positivity gives a minimum sum of three, so even order forces at least four and excludes m equal to zero. Finite intervals include the seed-only interval, where there are no recurrence windows. On any interval with no legal minor of the specified size the corresponding universal minor clause holds.",
+    "correspondence": {
+      "conclusion": "For every pair of lists of $2^m+1$ separately distinct offsets with all intersections in the indexing square, the corresponding determinant of $s\\times s$ equals zero. This is the diamond rank upper bound of Conjecture 1.",
+      "correspondence": "The natural-number hypotheses match the even primitive type. The interval predicate makes recurrence endpoint membership equivalent to full-window membership. Divisibility by two makes both intersection coordinates exact integers. Injective Fin-indexed lists and Matrix.det encode each arbitrary legal square diamond minor.",
+      "definitions": "Section 2, pp. 4–6, supplies integer intervals, valid recurrence windows, the seed convention, and the diamond intersection and minor. Section 10, pp. 23–24, supplies the three-offset Gale–Robinson recurrence and aggregate gcd condition.",
+      "hypotheses": "The offsets are positive, have aggregate gcd one, and sum to $2m+2$. The integer interval contains the seed indices. The terms on the interval are nonzero and satisfy the recurrence with one fixed triple of complex coefficients. Equal offsets and zero coefficients are permitted.",
+      "reviewer": "site-review-98ccdV0VCkeaqUuNX_UkfU6qWlgGnNQMbHRMjdjxPR4",
+      "scope": "This target covers every primitive even-order type and every nonzero-term sequence on a finite or infinite integer interval under the seed convention. It concerns the same sequence on both axes and the upper bound for arbitrary diamond minors. Section 10 reports sampled supporting ranks from proper types at even orders 8 through 24.",
+      "source_statement": "Nikolai Beluhov states Conjecture 1 in Diamond Determinants and Somos Sequences, arXiv:2602.24239v2 (17 June 2026), §1, printed and PDF p. 4. A nonzero-term Gale–Robinson sequence of primitive type and even order $n=2m+2$ has diamond rank at most $2^m$ for $s\\times s$."
+    },
+    "dependencies": "The declaration uses the three frozen Mathlib imports for complex numbers, natural-number gcd, and determinants of finite matrices. The definitions of recurrence and rank bound are in Target.lean. Theorems 9 and 1 and the finite-field experiments supply context for the stated conjecture.",
+    "domains": "The order parameter and the three offsets are natural numbers. The sequence index set is an order-convex subset of the integers containing the seed. Terms and coefficients are complex, and diagonal and antidiagonal offsets may be any integers.",
+    "nonvacuity": "On the entire integer line the constant sequence one with coefficients (1,0,0) satisfies the recurrence for every admissible type. The offset lists given by twice their indices on each axis supply legal minors of the required size for that same input.",
+    "preparer": "site-publication-1391face093110b97d58df4276aeb9318992e486",
+    "reviewer": "site-review-98ccdV0VCkeaqUuNX_UkfU6qWlgGnNQMbHRMjdjxPR4",
+    "source_sha256": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6",
+    "target_digest": "452f0a470a37dcfcfb201438726d67dd202669d8092241c256e2f59de6649eb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolai Beluhov"
+    ],
+    "locator": "§1, printed and PDF p. 4, Conjecture 1. Section 2, pp. 4–6, defines the indexing interval and diamond minors. Section 10, pp. 23–24, defines Gale–Robinson types and primitivity.",
+    "path": "README.md",
+    "prior_credit": "Beluhov poses the bound in Conjecture 1. His Theorems 9 and 1 give the respective bounds $2$ and $4$ for all nonzero Somos sequences at orders $4$ and $6$, hence for Gale–Robinson sequences of those orders. In §10 he reports supporting finite-field experiments on proper types of even order in $8\\le n\\le 25$.",
+    "revision": "1391face093110b97d58df4276aeb9318992e486",
+    "sha256": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6"
+  },
+  "source_digest": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6",
+  "sources": {
+    "README.md": {
+      "sha256": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Complex.Basic\nimport Mathlib.Data.Nat.GCD.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\ndef beluhovGaleRobinsonRecurrence\n    (I : Set ℤ) (s : ℤ → ℂ) (n₁ n₂ n₃ : ℕ) (a₁ a₂ a₃ : ℂ) : Prop :=\n  let n : ℤ := (n₁ : ℤ) + (n₂ : ℤ) + (n₃ : ℤ)\n  ∀ k : ℤ, k ∈ I → k + n ∈ I →\n    s k * s (k + n) =\n      a₁ * s (k + (n₁ : ℤ)) * s (k + n - (n₁ : ℤ)) +\n      a₂ * s (k + (n₂ : ℤ)) * s (k + n - (n₂ : ℤ)) +\n      a₃ * s (k + (n₃ : ℤ)) * s (k + n - (n₃ : ℤ))\n\ndef beluhovDiamondRankAtMost (I : Set ℤ) (s : ℤ → ℂ) (r : ℕ) : Prop :=\n  ∀ (diagonal antidiagonal : Fin (r + 1) → ℤ),\n    Function.Injective diagonal →\n    Function.Injective antidiagonal →\n    (∀ i j, (2 : ℤ) ∣ antidiagonal j - diagonal i) →\n    (∀ i j, (diagonal i + antidiagonal j) / 2 ∈ I ∧\n      (antidiagonal j - diagonal i) / 2 ∈ I) →\n    Matrix.det (Matrix.of fun i j =>\n      s ((diagonal i + antidiagonal j) / 2) *\n        s ((antidiagonal j - diagonal i) / 2)) = 0\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m n₁ n₂ n₃ : ℕ),\n    0 < n₁ → 0 < n₂ → 0 < n₃ →\n    Nat.gcd n₁ (Nat.gcd n₂ n₃) = 1 →\n    n₁ + n₂ + n₃ = 2 * m + 2 →\n    ∀ (I : Set ℤ) (s : ℤ → ℂ) (a₁ a₂ a₃ : ℂ),\n      (∀ l r k : ℤ, l ∈ I → r ∈ I → l ≤ k → k ≤ r → k ∈ I) →\n      (∀ j : ℕ, j < n₁ + n₂ + n₃ → (j : ℤ) ∈ I) →\n      (∀ j ∈ I, s j ≠ 0) →\n      beluhovGaleRobinsonRecurrence I s n₁ n₂ n₃ a₁ a₂ a₃ →\n      beluhovDiamondRankAtMost I s (2 ^ m)\n",
+    "state": "preparing",
+    "target_digest": "452f0a470a37dcfcfb201438726d67dd202669d8092241c256e2f59de6649eb4"
+  },
+  "target_id": "proposition"
+}
