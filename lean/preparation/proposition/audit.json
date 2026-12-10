@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The positive offsets have sum at least three, so their even sum is at least four. The admissible type (1,1,2) shows why repeated offsets must remain in scope.",
+      "clause": "primitive-even-order",
+      "conclusion": "These premises select the types for the later diamond rank bound, with exponent the same natural parameter occurring in the even order formula.",
+      "definitions": "A type is the ordered triple of offsets. Its order is their sum. The gcd of the triple is expressed as the gcd of the first offset and the gcd of the other two.",
+      "dependencies": "These conditions use natural-number inequalities, addition, multiplication, and Nat.gcd. They depend on the positive triple and order conventions from §10, pp. 23–24.",
+      "hypotheses": "All three offsets must be strictly positive, their aggregate gcd must equal one, and their sum must equal twice the natural order parameter plus two.",
+      "nonvacuity": "The triple (1,1,2) has sum four and gcd one, with order parameter one. Triples (1,1,2m) likewise satisfy the premises for every positive m.",
+      "quantifiers": "Lean universally quantifies the order parameter and all three offsets before imposing the type conditions. Each ordered triple satisfying the conditions is covered.",
+      "scope_and_credit": "Beluhov formulates Conjecture 1 for primitive types in §1, p. 4. Section 10 reserves the term proper for primitive triples with pairwise distinct offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This formulation covers finite intervals, intervals unbounded in one direction, and the entire integer line. The finite seed-only interval is permitted.",
+      "clause": "interval-and-nonzero-terms",
+      "conclusion": "The product entries and recurrence values used in later clauses depend only on the restriction of the sequence to the chosen interval.",
+      "definitions": "An integer interval is an order-convex set. Restricting the total function from integers to complex numbers to that set yields the sequence indexed by the interval.",
+      "dependencies": "This clause uses the integer order, membership in a set of integers, the natural-to-integer cast for the seed, and the zero of the complex numbers.",
+      "hypotheses": "Both endpoints of any segment inside the interval force all intervening indices into the interval. All natural indices below the order are present, and all sequence terms there and elsewhere in the interval are nonzero.",
+      "nonvacuity": "Take the entire integer line and the constant complex sequence one. The interval includes the seed, and its every term satisfies the nonvanishing condition.",
+      "quantifiers": "For each admissible type the target quantifies over every index set, complex sequence and coefficient triple. It imposes nonvanishing at every index within that set.",
+      "scope_and_credit": "Beluhov allows finite and infinite integer intervals in §2, p. 4, fixes the seed convention on p. 5, and requires nonzero terms explicitly in Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence permits vanishing coefficients and repeated shifts. An interval of exactly the seed length has no complete window of width one more than the order.",
+      "clause": "gale-robinson-recurrence",
+      "conclusion": "The product of the terms at the endpoints equals the weighted sum of the three symmetric interior products. Lean imposes this equality as a premise of the conjecture.",
+      "definitions": "For each offset the companion shift is the total order minus that offset, hence the sum of the other two offsets. The displayed sum expands to the three products in Lean.",
+      "dependencies": "The helper depends on the integer casts and integer indexing for the shifts, and on complex multiplication and addition for the displayed recurrence.",
+      "hypotheses": "The offsets are positive and strictly smaller than their sum. Order convexity and membership of the two endpoints place both interior indices of every summand in the interval.",
+      "nonvacuity": "For any admissible triple, the constant sequence one with coefficients (1,0,0) satisfies the equality at every starting index on the entire integer line.",
+      "quantifiers": "One triple of complex coefficients is fixed for the sequence, and the recurrence is required for every integer starting index whose two endpoints belong to the interval.",
+      "scope_and_credit": "Section 10, pp. 23–24, gives Beluhov’s Gale–Robinson recurrence and includes the use of a zero coefficient in its discussion of repeated offsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative offsets and negative coordinates are allowed when the membership conditions hold. Divisibility ensures exact halving even for negative integers. Every mixed-parity pair fails the integrality condition.",
+      "clause": "legal-diamond-submatrix",
+      "conclusion": "For every legal pair of lists the entries used in the determinant are the products of the two sequence terms at the corresponding intersection coordinates.",
+      "definitions": "The row offset is the coordinate difference u minus v, and the column offset is the sum u plus v. Solving for the coordinates gives the half-sum and the half of column offset minus row offset.",
+      "dependencies": "The rank predicate uses Fin, function injectivity, integer divisibility and division, and Matrix.of to index the complex entries by the row and column lists.",
+      "hypotheses": "Each offset list is separately injective. The difference of a column and a row offset is divisible by two for each pair, which also makes their sum even. Each of the two integer quotients belongs to the interval.",
+      "nonvacuity": "On the whole integer line take each list to be twice its finite index. The lists are injective, every pair has even difference and sum, and both coordinates belong to that line.",
+      "quantifiers": "For a prescribed minor size Lean quantifies over all pairs of integer-valued lists indexed by the same finite set. Every row and column pair is checked for parity and membership.",
+      "scope_and_credit": "Beluhov defines arbitrary diamond submatrices in §2, p. 6. The encoding includes arbitrary spacing of offsets and uses both parity classes of legal choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For order four the test size is three, and for order six it is five. A finite domain may have too few positions for a legal minor of the specified size, in which case the quantification is vacuous for that domain.",
+      "clause": "diamond-rank-bound",
+      "conclusion": "The determinants all vanish at size R plus one, where R equals two to the power m. Vanishing at any smaller test size propagates inside larger legal submatrices by ordinary matrix rank, so the test is equivalent to rank at most R.",
+      "definitions": "The diamond minor is the determinant of the selected rotated submatrix. The paper defines diamond rank as the least size parameter for which all minors of one larger size vanish.",
+      "dependencies": "The target calls the frozen rank predicate at the natural-number exponentiation of two by m. Matrix.det computes the complex determinant on the finite square index type.",
+      "hypotheses": "The bound is the requested conclusion under the type, interval, nonvanishing, and recurrence hypotheses. The determinant test also requires the selected offsets to form a legal submatrix.",
+      "nonvacuity": "The constant sequence on the integer line admits legal minors at the prescribed size. Their entries are all one, and the size is at least three, so the equality tests a determinant with repeated rows.",
+      "quantifiers": "Every admissible sequence and every legal pair of offset lists of length two to the power m plus one must satisfy the determinant conclusion.",
+      "scope_and_credit": "The bound is Beluhov’s specific Conjecture 1. His Theorems 9 and 1 establish the lower-order bounds at four and six, and the finite-field experiments provide partial supporting evidence for higher orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f5ac7dc763c23dbbabaf42cc64a48b192cd8842025167ae51a94b70747bc9afa",
+  "repository": "lean4human/L4H-20261210-061448-1B42-beluhov-2026-primitive-even-rank-bound",
+  "reviewer_operation": "site-review-98ccdV0VCkeaqUuNX_UkfU6qWlgGnNQMbHRMjdjxPR4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the full text of the formalized conjecture as an equivalent determinant assertion. Conjecture 1 in arXiv:2602.24239v2, §1, p. 4, and the definitions on pp. 4–6 and 23–24 account for every clause. The five clauses cover the positive primitive even-order type, the integer interval and its seed, nonzero terms, the fixed-coefficient recurrence on every valid window, the admissible rotated submatrices, and the universal upper bound. Smaller test minors imply vanishing at the stated size by ordinary rank within each legal larger submatrix. The target retains complex coefficients, repeated offsets, and arbitrary spacing. The rank assertion uses two copies of the same sequence for all admissible inputs. Theorems 9 and 1, the finite-field samples, and the distinct conjectures in §10 retain their separate scopes.",
+  "source_digest": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6",
+  "target_id": "proposition"
+}
