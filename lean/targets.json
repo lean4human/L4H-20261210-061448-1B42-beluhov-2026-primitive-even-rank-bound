@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061448-1B42-beluhov-2026-primitive-even-rank-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n_1,n_2,n_3$ be positive integers with $\\gcd(n_1,n_2,n_3)=1$, and suppose their sum $n=n_1+n_2+n_3$ is even, with $n=2m+2$ for a nonnegative integer $m$. Let $I$ be an integer interval containing $0,1,\\ldots,n-1$. Let $s=(s_k)_{k\\in I}$ be a sequence of nonzero complex numbers, with complex coefficients $a_1,a_2,a_3$ satisfying\n$$\ns_k s_{k+n}=\\sum_{\\ell=1}^{3} a_\\ell s_{k+n_\\ell}s_{k+n-n_\\ell}\n\\qquad(k,k+n\\in I).\n$$\n\nThe matrix $s\\times s$ has entry $s_us_v$ at $(u,v)\\in I\\times I$. The diagonal of offset $d$ and the antidiagonal of offset $e$ meet at $\\bigl((d+e)/2,(e-d)/2\\bigr)$ when this is an integer point of $I\\times I$.\n\nProve that $s\\times s$ has diamond rank at most $R=2^m$. Equivalently, choose distinct diagonal offsets $d_0,\\ldots,d_R$ and distinct antidiagonal offsets $e_0,\\ldots,e_R$ such that every pair meets in $I\\times I$. Writing those intersections as\n$$\nu_{pq}=\\frac{d_p+e_q}{2},\\qquad v_{pq}=\\frac{e_q-d_p}{2}\\qquad(0\\le p,q\\le R),\n$$\nshow that $\\det\\bigl[(s_{u_{pq}}s_{v_{pq}})_{0\\le p,q\\le R}\\bigr]=0$ for every such choice.",
+          "title": "Beluhov’s Conjecture 1 on the diamond rank of primitive even-order Gale–Robinson sequences",
+          "value": "The bound would force all diamond minors of size $2^m+1$ to vanish at the even order $2m+2$, extending the finite-rank results at orders $4$ and $6$ to every primitive type of even order."
+        },
+        "zh": {
+          "statement": "设 $n_1,n_2,n_3$ 为正整数，且 $\\gcd(n_1,n_2,n_3)=1$。设阶数 $n=n_1+n_2+n_3$ 为偶数，写作 $n=2m+2$，其中 $m$ 为非负整数。令 $I$ 为包含 $0,1,\\ldots,n-1$ 的整数区间，$s=(s_k)_{k\\in I}$ 为各项均非零的复数序列，取复数系数 $a_1,a_2,a_3$ 使得\n$$\ns_k s_{k+n}=\\sum_{\\ell=1}^{3} a_\\ell s_{k+n_\\ell}s_{k+n-n_\\ell}\n\\qquad(k,k+n\\in I).\n$$\n\n矩阵 $s\\times s$ 在位置 $(u,v)\\in I\\times I$ 的元素为 $s_us_v$。偏移为 $d$ 的对角线和偏移为 $e$ 的反对角线相交于 $\\bigl((d+e)/2,(e-d)/2\\bigr)$，条件是该点为 $I\\times I$ 中的整数点。\n\n证明 $s\\times s$ 的菱形秩至多为 $R=2^m$。等价地，任取两两不同的对角线偏移 $d_0,\\ldots,d_R$ 和两两不同的反对角线偏移 $e_0,\\ldots,e_R$，使每对所选对角线与反对角线均在 $I\\times I$ 中相交。记各交点坐标为\n$$\nu_{pq}=\\frac{d_p+e_q}{2},\\qquad v_{pq}=\\frac{e_q-d_p}{2}\\qquad(0\\le p,q\\le R),\n$$\n则 $\\det\\bigl[(s_{u_{pq}}s_{v_{pq}})_{0\\le p,q\\le R}\\bigr]=0$。",
+          "title": "Beluhov 关于偶阶本原 Gale–Robinson 序列菱形秩的猜想 1",
+          "value": "该上界要求偶数阶 $2m+2$ 的全部 $2^m+1$ 阶菱形子式为零，将 $4$ 阶和 $6$ 阶的有限秩结论推广到所有偶阶本原类型。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nikolai Beluhov"
+        ],
+        "locator": "§1, printed and PDF p. 4, Conjecture 1. Section 2, pp. 4–6, defines the indexing interval and diamond minors. Section 10, pp. 23–24, defines Gale–Robinson types and primitivity.",
+        "path": "README.md",
+        "prior_credit": "Beluhov poses the bound in Conjecture 1. His Theorems 9 and 1 give the respective bounds $2$ and $4$ for all nonzero Somos sequences at orders $4$ and $6$, hence for Gale–Robinson sequences of those orders. In §10 he reports supporting finite-field experiments on proper types of even order in $8\\le n\\le 25$.",
+        "revision": "1391face093110b97d58df4276aeb9318992e486",
+        "sha256": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6"
+      },
+      "state": "preparing",
+      "target_digest": "452f0a470a37dcfcfb201438726d67dd202669d8092241c256e2f59de6649eb4"
+    }
+  }
 }
