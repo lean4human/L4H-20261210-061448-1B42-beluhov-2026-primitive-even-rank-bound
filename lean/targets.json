@@ -24,6 +24,30 @@
           "value": "该上界要求偶数阶 $2m+2$ 的全部 $2^m+1$ 阶菱形子式为零，将 $4$ 阶和 $6$ 阶的有限秩结论推广到所有偶阶本原类型。"
         }
       },
+      "review": {
+        "boundary_cases": "Positivity gives a minimum sum of three, so even order forces at least four and excludes m equal to zero. Finite intervals include the seed-only interval, where there are no recurrence windows. On any interval with no legal minor of the specified size the corresponding universal minor clause holds.",
+        "correspondence": {
+          "conclusion": "For every pair of lists of $2^m+1$ separately distinct offsets with all intersections in the indexing square, the corresponding determinant of $s\\times s$ equals zero. This is the diamond rank upper bound of Conjecture 1.",
+          "correspondence": "The natural-number hypotheses match the even primitive type. The interval predicate makes recurrence endpoint membership equivalent to full-window membership. Divisibility by two makes both intersection coordinates exact integers. Injective Fin-indexed lists and Matrix.det encode each arbitrary legal square diamond minor.",
+          "definitions": "Section 2, pp. 4–6, supplies integer intervals, valid recurrence windows, the seed convention, and the diamond intersection and minor. Section 10, pp. 23–24, supplies the three-offset Gale–Robinson recurrence and aggregate gcd condition.",
+          "hypotheses": "The offsets are positive, have aggregate gcd one, and sum to $2m+2$. The integer interval contains the seed indices. The terms on the interval are nonzero and satisfy the recurrence with one fixed triple of complex coefficients. Equal offsets and zero coefficients are permitted.",
+          "reviewer": "site-review-98ccdV0VCkeaqUuNX_UkfU6qWlgGnNQMbHRMjdjxPR4",
+          "scope": "This target covers every primitive even-order type and every nonzero-term sequence on a finite or infinite integer interval under the seed convention. It concerns the same sequence on both axes and the upper bound for arbitrary diamond minors. Section 10 reports sampled supporting ranks from proper types at even orders 8 through 24.",
+          "source_statement": "Nikolai Beluhov states Conjecture 1 in Diamond Determinants and Somos Sequences, arXiv:2602.24239v2 (17 June 2026), §1, printed and PDF p. 4. A nonzero-term Gale–Robinson sequence of primitive type and even order $n=2m+2$ has diamond rank at most $2^m$ for $s\\times s$."
+        },
+        "dependencies": "The declaration uses the three frozen Mathlib imports for complex numbers, natural-number gcd, and determinants of finite matrices. The definitions of recurrence and rank bound are in Target.lean. Theorems 9 and 1 and the finite-field experiments supply context for the stated conjecture.",
+        "domains": "The order parameter and the three offsets are natural numbers. The sequence index set is an order-convex subset of the integers containing the seed. Terms and coefficients are complex, and diagonal and antidiagonal offsets may be any integers.",
+        "evidence": {
+          "audit_sha256": "fa3bed572d16b37d9d93ed75ac2147dabae151ca6bead6565e7206329e232c6c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f5ac7dc763c23dbbabaf42cc64a48b192cd8842025167ae51a94b70747bc9afa"
+        },
+        "nonvacuity": "On the entire integer line the constant sequence one with coefficients (1,0,0) satisfies the recurrence for every admissible type. The offset lists given by twice their indices on each axis supply legal minors of the required size for that same input.",
+        "preparer": "site-publication-1391face093110b97d58df4276aeb9318992e486",
+        "reviewer": "site-review-98ccdV0VCkeaqUuNX_UkfU6qWlgGnNQMbHRMjdjxPR4",
+        "source_sha256": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6",
+        "target_digest": "452f0a470a37dcfcfb201438726d67dd202669d8092241c256e2f59de6649eb4"
+      },
       "source": {
         "authors": [
           "Nikolai Beluhov"
@@ -34,7 +58,7 @@
         "revision": "1391face093110b97d58df4276aeb9318992e486",
         "sha256": "5e141c34ad3c62d8b31279914e40a343234e1d2a4881349a9eb76b90b95c85f6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "452f0a470a37dcfcfb201438726d67dd202669d8092241c256e2f59de6649eb4"
     }
   }
